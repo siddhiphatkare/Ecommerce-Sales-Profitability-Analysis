@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Five-page Power BI report overview for an end-to-end e-commerce sales and profitability analysis.">
+  <title>E-Commerce Sales & Profitability Analysis| Power BI Report Overview</title>
+  <style>
+    :root { --bg: #f4f7fb; --paper: #ffffff; --ink: #18263a; --muted: #566579; --line: #dae2ed; --blue:#1479d9; --navy:#12243e; --mint:#edfaf5; --shadow: 0 12px 35px rgba(20,39,69,.08); }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.5; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #87b9f5; outline-offset: 3px; }
+    .topbar { background:var(--navy); color:white; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .topbar-inner { max-width: 1400px; margin:auto; padding:16px 27px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .brand { font-weight:750; letter-spacing: -.025em; font-size: 16px; display:flex; align-items:center; gap:11px; }
+    .brand-mark { width:32px; height:32px; display:grid; grid-template-columns:repeat(2,1fr); gap:3px; transform:rotate(-9deg); }
+    .brand-mark i { background:#49a1ed; border-radius:3px; }
+    .brand-mark i:nth-child(2) { background:#a5cef1; }.brand-mark i:nth-child(3) { background:#80b7ec; }.brand-mark i:nth-child(4) { background:#e4effb; }
+    .header-link { display:inline-flex; align-items:center; text-decoration:none; color:#f1f7ff; font-size:13px; font-weight:600; padding:9px 13px; border:1px solid #59708e; border-radius:9px; }
+    .header-link:hover { background:rgba(255,255,255,.12); }
+    .wrap { max-width: 1400px; padding:32px 27px 65px; margin:auto; }
+    .intro { display:flex; justify-content:space-between; gap:24px; align-items:flex-end; margin-bottom:22px; }
+    .eyebrow { color:#1974ce; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.14em; margin:0 0 11px; }
+    h1 { font-size: clamp(25px,3vw,38px); line-height:1.17; margin:0 0 12px; letter-spacing:-.04em; font-weight:780; }
+    .intro p { color:var(--muted); margin:0; max-width:740px; }
+    .preview-heading { flex:none; display:flex; flex-direction:column; align-items:center; gap:6px; }
+    .preview-note { color:#52647c; border:1px solid #d4e3f4; border-radius:99px; background:#e8f2fd; font-size:12px; font-weight:650; padding:9px 14px; }
+    .preview-caption { color:var(--muted); font-size:11px; }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:22px; }
+    .metric { border:1px solid var(--line); background:var(--paper); padding:18px 19px; border-radius:12px; min-width:0; box-shadow:0 4px 13px rgba(20,39,69,.035); }
+    .metric-label { color:var(--muted); font-size:12px; font-weight:620; margin-bottom:9px; }
+    .metric-value { font-weight:770; font-size:clamp(18px,2vw,25px); letter-spacing:-.035em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .metric-foot { font-size:11px; color:#73849c; margin-top:6px; }
+    .viewer { display:grid; grid-template-columns:250px minmax(0,1fr); gap:18px; align-items:stretch; }
+    .sidebar, .main-panel { background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); }
+    .sidebar { padding:15px 12px; align-self:start; position:sticky; top:16px; }
+    .nav-head { font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#8795a7; padding:11px 12px 10px; }
+    .page-btn { border:none; background:transparent; color:#334862; width:100%; text-align:left; padding:12px 11px; border-radius:9px; cursor:pointer; display:flex; align-items:center; gap:10px; font-weight:650; font-size:13px; margin:2px 0; font-family:inherit; }
+    .page-btn span { min-width:25px; height:25px; border:1px solid #d7e0ea; background:#f4f7fb; border-radius:7px; display:grid; place-items:center; color:#5f6f84; font-size:11px; }
+    .page-btn:hover { background:#f2f6fb; }.page-btn[aria-selected="true"] { color:#075cad; background:#eaf3fd; }.page-btn[aria-selected="true"] span { background:#1979d4; border-color:#1979d4; color:white; }
+    .sidebar-rule { height:1px; background:var(--line); margin:17px 8px 14px; }
+    .sidebar-note { padding:0 11px 9px; color:#75849a; font-size:12px; }
+    .main-panel { min-width:0; overflow:hidden; }
+    .viewer-head { padding:19px 22px 17px; display:flex; justify-content:space-between; align-items:center; gap:14px; border-bottom:1px solid var(--line); }
+    .view-number { color:#4b88c4; text-transform:uppercase; font-size:10px; letter-spacing:.13em; font-weight:800; }
+    h2 { margin:4px 0 3px; font-weight:770; font-size:21px; letter-spacing:-.025em; }
+    .view-desc { color:var(--muted); font-size:12px; margin:0; }
+    .actions { display:flex; align-items:center; gap:7px; }
+    .action { background:#f6f8fc; border:1px solid #d7e2ef; border-radius:8px; padding:9px 12px; font:650 12px inherit; cursor:pointer; white-space:nowrap; color:#2b4768; }
+    .action:hover { border-color:#87b8e8; background:#eaf4ff; }
+    .screenshot-frame { padding:14px; background:#edf1f7; }
+    .screenshot { display:block; width:100%; height:auto; border:1px solid #d7dfe8; border-radius:5px; background:white; cursor:zoom-in; }
+    .view-footer { border-top:1px solid var(--line); padding:15px 20px 18px; display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; justify-content:space-between; }
+    .finding { max-width:680px; }.finding-label { color:#65768c; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; margin-bottom:5px; }.finding-text { font-size:13px; color:#35465d; margin:0; }
+    .step-buttons { display:flex; gap:8px; }.step-buttons button { background:white; border:1px solid var(--line); padding:9px 12px; border-radius:8px; color:#354d69; font-weight:700; cursor:pointer; }.step-buttons button:hover { background:#f2f7fd; }
+    .lower { margin-top:20px; display:grid; grid-template-columns:1.3fr .7fr; gap:18px; }
+    .info { border:1px solid var(--line); border-radius:12px; padding:21px 24px; background:white; }
+    .info h3 { margin:0 0 11px; font-size:16px; letter-spacing:-.01em; }.info p { margin:0 0 11px; color:#54677d; font-size:13px; }
+    .info p:last-child { margin-bottom:0; }.text-link { color:#126cb9; font-weight:700; text-decoration:none; }.text-link:hover { text-decoration:underline; }
+    .pillset { display:flex; flex-wrap:wrap; gap:7px; margin-top:13px; }.pill { border:1px solid #d9e4ed; border-radius:7px; color:#425a70; background:#f7f9fc; font-size:12px; padding:5px 9px; }
+    .bottom { color:#7b8b9c; font-size:11px; padding-top:28px; display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    .modal { display:none; position:fixed; inset:0; z-index:20; padding:20px; background:rgba(8,18,35,.94); justify-content:center; align-items:center; flex-direction:column; gap:10px; }
+    .modal[aria-hidden="false"] { display:flex; }.modal-inner { overflow:auto; max-height:calc(100vh - 100px); max-width:min(95vw,1700px); }
+    .modal img { display:block; width:auto; height:auto; max-width:none; max-height:none; margin:auto; background:white; border-radius:5px; }
+    .modal-tools { width:min(95vw,1700px); display:flex; justify-content:space-between; gap:12px; align-items:center; color:#d6e5f6; font-size:12px; }
+    .modal button { background:#f3f7fd; color:#23374f; border:0; padding:8px 12px; border-radius:7px; cursor:pointer; font-weight:700; }
+    body.modal-open { overflow:hidden; }
+    @media(max-width:850px) { .viewer { grid-template-columns:1fr; }.sidebar { position:static; }.nav-wrap { display:grid; grid-template-columns:repeat(2,1fr); gap:4px; }.lower { grid-template-columns:1fr; }.intro { align-items:flex-start; flex-direction:column; }.preview-note { align-self:flex-start; } }
+    @media(max-width:620px) { .wrap { padding:20px 12px 40px; }.topbar-inner { padding:12px; }.brand { font-size:13px; }.header-link { font-size:11px; }.metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }.metric { padding:13px; }.metric-value { font-size:19px; }.viewer-head { padding:14px; align-items:flex-start; }.actions .action { padding:7px 9px; }.nav-wrap { grid-template-columns:1fr; }.page-btn { padding:10px; }.view-footer { padding:15px; }.screenshot-frame { padding:7px; }.info { padding:17px; } }
+    @media(prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>E-Commerce Sales & Profitability</span></div>
+    <a class="header-link" href="https://github.com/siddhiphatkare/Ecommerce-Sales-Profitability-Analysis" rel="noopener" target="_blank">View GitHub project ↗</a>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><div class="eyebrow">Data analysis portfolio · 2021–2024</div><h1>Sales performance, beyond revenue.</h1><p>Exploring delivered-order profitability, discount-related losses, product performance, customer segments, and operations across a synthetic e-commerce dataset.</p></div>
+      <div class="preview-heading">
+        <span class="preview-note">Power BI Report · 5-Page Overview</span>
+        <small class="preview-caption">Static previews of the original Power BI report.</small>
+      </div>
+    </div>
+    <section class="metrics" aria-label="Overall dataset metrics">
+      <div class="metric"><div class="metric-label">Delivered orders</div><div class="metric-value">6,273</div><div class="metric-foot">Of 10,000 total orders</div></div>
+      <div class="metric"><div class="metric-label">Delivered revenue</div><div class="metric-value">3,308,169.75</div><div class="metric-foot">Currency unspecified in source</div></div>
+      <div class="metric"><div class="metric-label">Delivered profit</div><div class="metric-value">909,034.36</div><div class="metric-foot">Recorded dataset profit</div></div>
+      <div class="metric"><div class="metric-label">Weighted profit margin</div><div class="metric-value">27.48%</div><div class="metric-foot">Delivered orders only</div></div>
+    </section>
+    <section class="viewer" aria-label="Power BI dashboard pages">
+      <nav class="sidebar" aria-label="Dashboard page navigation"><div class="nav-head">Report pages</div><div class="nav-wrap" id="pages">
+        <button type="button" class="page-btn" data-page="0" aria-selected="true"><span>01</span>Executive Overview</button>
+        <button type="button" class="page-btn" data-page="1" aria-selected="false"><span>02</span>Profitability Analysis</button>
+        <button type="button" class="page-btn" data-page="2" aria-selected="false"><span>03</span>Product Performance</button>
+        <button type="button" class="page-btn" data-page="3" aria-selected="false"><span>04</span>Customer Analysis</button>
+        <button type="button" class="page-btn" data-page="4" aria-selected="false"><span>05</span>Regional & Operations</button>
+      </div><div class="sidebar-rule"></div><div class="sidebar-note">These are real screenshots of the Power BI report. Page navigation and zoom work here; Power BI data filters require the original report.</div></nav>
+      <section class="main-panel" id="main-panel" aria-label="Selected dashboard page">
+        <div class="viewer-head"><div><div class="view-number" id="view-number">Page 01 of 05</div><h2 id="view-title">Executive Overview</h2><p id="view-desc" class="view-desc">Delivered-order metrics, category revenue and monthly trends</p></div><div class="actions"><button type="button" class="action" id="expand" title="View screenshot at full size">⛶ Enlarge</button></div></div>
+        <div class="screenshot-frame"><img class="screenshot" id="screenshot" src="reports/screenshots/01_executive_overview.png" alt="Executive Overview page of the E-Commerce Sales & Profitability Power BI report" loading="eager"></div>
+        <div class="view-footer"><div class="finding"><div class="finding-label">What this page shows</div><p class="finding-text" id="finding">6,273 delivered orders, 3.31 million in delivered revenue, and a 27.48% recorded profit margin across all years.</p></div><div class="step-buttons"><button type="button" id="prev" aria-label="Previous report page">← Previous</button><button type="button" id="next" aria-label="Next report page">Next →</button></div></div>
+      </section>
+    </section>
+    <section class="lower" aria-label="Project context">
+      <article class="info"><h3>About this analysis</h3><p>The project uses SQL Server, Python, Excel, and Power BI to evaluate 10,000 synthetic order records. Financial measures are based on delivered orders, while order-status analysis includes all records.</p><p>Further investigations examine losses in heavily discounted orders, Home & Kitchen product performance, and Electronics revenue concentration.</p><a class="text-link" href="https://github.com/siddhiphatkare/Ecommerce-Sales-Profitability-Analysis/blob/main/reports/Analysis%20and%20Findings.md" target="_blank" rel="noopener">Read the analysis and findings ↗</a><div class="pillset"><span class="pill">SQL Server</span><span class="pill">Python</span><span class="pill">Excel</span><span class="pill">Power BI</span></div></article>
+      <aside class="info"><h3>Selected findings</h3><p><strong>86.11%</strong> of delivered orders in the 50%+ discount group were loss-making.</p><p><strong>63.91%</strong> of delivered revenue came from Electronics.</p><p><strong>26.34%</strong> was the weighted margin for Home & Kitchen, the lowest among the categories.</p><p style="font-size:11px;color:#75859a">Data is synthetic. The figures describe relationships, not proven causes. Original dashboard pages are shown as screenshots.</p></aside>
+    </section>
+    <footer class="bottom"><span>Dataset: Global E-Commerce Sales Dataset (2021–2024), CC BY-SA 4.0 · Abdelfattah Ibrahim</span><span><a class="text-link" href="https://www.kaggle.com/datasets/abdelfattahibrahim/global-e-commerce-sales-dataset-20212024" target="_blank" rel="noopener">Dataset source ↗</a></span></footer>
+  </main>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Enlarged report screenshot" aria-hidden="true"><div class="modal-tools"><span>Screenshot preview — press Esc to close</span><button type="button" id="close">✕ Close</button></div><div class="modal-inner" id="modal-scroll"><img id="modal-img" alt="Enlarged Power BI dashboard screenshot"></div></div>
+  <script>
+    (() => {
+      'use strict';
+      const views = [
+        { title:'Executive Overview', desc:'Delivered-order metrics, category revenue and monthly trends', src:'reports/screenshots/01_executive_overview.png', note:'6,273 delivered orders, 3.31 million in delivered revenue, and a 27.48% recorded profit margin across all years.' },
+        { title:'Profitability Analysis', desc:'Category margins and loss-making orders by discount band', src:'reports/screenshots/02_profitability_analysis.png', note:'843 delivered orders were loss-making. In the 50%+ discount group, 465 of 540 delivered orders had negative profit.' },
+        { title:'Product Performance', desc:'Top products by revenue and profit', src:'reports/screenshots/03_product_performance.png', note:'Lenovo ThinkPad X1 led delivered revenue (244,092.65) and recorded profit (69,802.09) among products.' },
+        { title:'Customer Analysis', desc:'Revenue contribution and average order value by segment', src:'reports/screenshots/04_customer_analysis.png', note:'Regular orders accounted for 51.07% of delivered revenue, while the VIP segment had the highest average order value.' },
+        { title:'Regional & Operations', desc:'Geographic performance, order statuses and shipping', src:'reports/screenshots/05_regional_operations.png', note:'North America generated the largest delivered revenue; the Middle East had the highest regional profit margin.' }
+      ];
+      let current=0;
+      const $=id=>document.getElementById(id);
+      const buttons=Array.from(document.querySelectorAll('.page-btn'));
+      function show(i){
+        current=(i+views.length)%views.length;
+        const v=views[current];
+        $('view-number').textContent=`Page ${String(current+1).padStart(2,'0')} of 05`;
+        $('view-title').textContent=v.title; $('view-desc').textContent=v.desc;
+        $('finding').textContent=v.note; $('screenshot').src=v.src;
+        $('screenshot').alt=`${v.title} page of the E-Commerce Sales & Profitability Power BI report`;
+        buttons.forEach((b,n)=>b.setAttribute('aria-selected',String(n===current)));
+      }
+      buttons.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.page))));
+      $('prev').addEventListener('click',()=>show(current-1));
+      $('next').addEventListener('click',()=>show(current+1));
+      function openZoom(){const img=$('screenshot'); $('modal-img').src=img.src; $('modal-img').alt=img.alt; $('modal').setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); $('close').focus();}
+      function closeZoom(){$('modal').setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');$('expand').focus();}
+      $('expand').addEventListener('click',openZoom);
+      $('screenshot').addEventListener('click',openZoom);
+      $('close').addEventListener('click',closeZoom);
+      $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeZoom();});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').getAttribute('aria-hidden')==='false'){closeZoom();return;}if($('modal').getAttribute('aria-hidden')==='false')return;if(e.target.closest('button,input,textarea,select'))return;if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1);});
+      $('screenshot').addEventListener('error',()=>{const el=$('screenshot');el.alt='Screenshot not found: '+views[current].src+'. Verify this file exists in reports/screenshots/.';});
+    })();
+  </script>
+</body>
+</html>

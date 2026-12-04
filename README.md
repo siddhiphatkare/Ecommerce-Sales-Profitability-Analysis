@@ -1,8 +1,12 @@
 # E-Commerce Sales & Profitability Analysis
 
-An end-to-end analysis of e-commerce sales data, focusing on revenue, profitability, product performance, customer segments, and regional trends.
+An end-to-end analysis of e-commerce sales data, covering revenue, profitability, product performance, customer segments, and regional trends.
 
-The project uses a synthetic dataset containing **10,000 orders from 2021 to 2024**. SQL Server, Python, and Excel were used for analysis and validation, followed by a five-page Power BI report.
+The project uses a synthetic dataset of **10,000 orders from 2021 to 2024**. SQL Server and Python were used for analysis, Excel for validating results, and Power BI for reporting.
+
+### [View Power BI Report Overview](https://siddhiphatkare.github.io/Ecommerce-Sales-Profitability-Analysis/)
+
+Explore all five report pages directly in the browser. The website provides static previews of the original Power BI report, with page navigation and an option to enlarge each page.
 
 ## Project Objective
 
@@ -12,7 +16,7 @@ The analysis focuses on three questions:
 - How do discount levels relate to loss-making orders?
 - How does profitability vary across customer segments and regions?
 
-The main financial calculations use delivered orders, while operational metrics include all order statuses.
+Financial calculations focus on delivered orders, while order-status and operational analysis uses all records.
 
 ## Tools & Technologies
 
@@ -28,11 +32,11 @@ The main financial calculations use delivered orders, while operational metrics 
 
 The dataset contains 10,000 records and 26 columns.
 
-Data preparation included checking duplicate order IDs, missing values, date consistency, and financial fields. Text fields were standardized, and order dates were formatted consistently.
+Data preparation included checking duplicate order IDs, missing values, date consistency, and financial fields. Text fields and order dates were standardized.
 
-Since revenue and profit values were also present for returned, cancelled, and processing orders, the main financial analysis was limited to **6,273 delivered orders**.
+Revenue and profit values were also present for returned, cancelled, and processing orders. To avoid including these in the main financial KPIs, the analysis was limited to **6,273 delivered orders**.
 
-All 10,000 records were retained in the processed dataset for order-status and operational analysis.
+All 10,000 records were retained in the processed dataset for operational analysis.
 
 ## Key Metrics
 
@@ -46,7 +50,7 @@ All 10,000 records were retained in the processed dataset for order-status and o
 | Loss-Making Delivered Orders | 843 |
 | Loss-Making Order Rate | 13.44% |
 
-Profit margin was calculated using total delivered profit divided by total delivered revenue, rather than averaging individual order margins.
+Profit margin was calculated using total delivered profit divided by total delivered revenue rather than averaging individual order margins.
 
 ## Key Findings
 
@@ -54,59 +58,63 @@ Profit margin was calculated using total delivered profit divided by total deliv
 
 The **50%+ discount group recorded an 86.11% loss-making order rate**, with 465 loss-making orders out of 540 delivered orders.
 
-Further product-level analysis found that Electronics contributed the largest loss amount within this discount group. OnePlus 11 and Lenovo ThinkPad X1 were among the products with the highest losses.
+Further product-level analysis identified Electronics as the largest contributor to losses within this discount group. OnePlus 11 and Lenovo ThinkPad X1 were among the products with the highest loss amounts.
 
 ### Home & Kitchen Performance
 
 Home & Kitchen recorded the lowest category profit margin at **26.34%** and the highest category-level loss-making order rate at **14.45%**.
 
-Product-level analysis identified TV Stand and Office Chair among the largest contributors to losses from individual orders. However, both products remained profitable overall.
+TV Stand and Office Chair contributed some of the largest losses from individual orders. However, both products remained profitable overall.
 
 This distinction is important because a product can generate positive total profit while still having loss-making transactions.
 
 ### Electronics Revenue Concentration
 
-Electronics contributed **63.91% of total delivered revenue**, making it the largest revenue-generating category.
+Electronics accounted for **63.91% of total delivered revenue**, making it the largest revenue-generating category.
 
 Its revenue share reached **67.20% in 2024**, while its profit margin decreased from 30.97% in 2021 to 25.95% in 2024.
 
-The comparison highlights the importance of examining profitability alongside revenue contribution.
+The results show why revenue contribution and profitability should be evaluated together.
 
 ### Customer and Regional Performance
 
-Regular customers contributed the highest share of delivered revenue at **51.07%**, while VIP orders had the highest average order value.
+The Regular customer segment contributed the highest revenue share at **51.07%**, while VIP orders had the highest average order value.
 
 North America generated the highest delivered revenue, whereas the Middle East recorded the highest regional profit margin at approximately **28.89%**.
 
-These comparisons show how performance rankings can differ depending on the metric being analyzed.
+These comparisons show that performance rankings differ depending on the metric being analyzed.
 
-For detailed calculations, product-level investigations, and recommendations, see [Analysis and Findings](reports/Analysis%20and%20Findings.md).
+Detailed calculations, product-level investigations, and recommendations are documented in [Analysis and Findings](reports/Analysis%20and%20Findings.md).
 
-## Power BI Dashboard
+## Power BI Report
 
-The report contains five pages covering different areas of the analysis.
+A five-page Power BI report was developed to present the analysis.
+
+**[Open the Power BI Report Overview](https://siddhiphatkare.github.io/Ecommerce-Sales-Profitability-Analysis/)**
+
+The browser-based overview allows visitors to switch between report pages and enlarge the screenshots without installing Power BI.
 
 ### 1. Executive Overview
 
-Overall revenue, profit, delivered orders, category performance, and monthly revenue trends.
+Delivered orders, revenue, profit, category performance, and monthly revenue trends.
 
 ![Executive Overview](reports/screenshots/01_executive_overview.png)
 
 ### 2. Profitability Analysis
 
-Category-level profit margins, discount bands, and loss-making order rates.
+Category profit margins, discount bands, and loss-making order rates.
 
 ![Profitability Analysis](reports/screenshots/02_profitability_analysis.png)
 
 ### 3. Product Performance
 
-Top products ranked by delivered revenue and profit, along with detailed product metrics.
+Top products by delivered revenue and profit, along with detailed product metrics.
 
 ![Product Performance](reports/screenshots/03_product_performance.png)
 
 ### 4. Customer Analysis
 
-Customer segment revenue contribution, average order value, and profitability.
+Revenue contribution, average order value, and profitability across customer segments.
 
 ![Customer Analysis](reports/screenshots/04_customer_analysis.png)
 
@@ -116,23 +124,24 @@ Regional revenue, order status distribution, shipping performance, and country-l
 
 ![Regional & Operations](reports/screenshots/05_regional_operations.png)
 
-### Power BI Report File
+### Original Power BI File
 
-[Download the Power BI Report (.pbix)](powerbi/Ecommerce_Sales_Analysis.pbix)
+[View or download the Power BI report (.pbix)](powerbi/Ecommerce_Sales_Analysis.pbix)
 
-The screenshots provide static previews of the dashboard. The original `.pbix` file can be opened in Power BI Desktop to explore interactive filters, tooltips, and charts.
+The website and screenshots provide static previews of the original report. The `.pbix` file can be opened in Power BI Desktop to use the original slicers, DAX calculations, tooltips, and chart interactions.
 
 ## Project Structure
 
-| Folder | Description |
+| File / Folder | Description |
 |---|---|
-| `analysis/` | Python scripts for data validation, exploratory analysis, and further investigations |
+| `index.html` | Power BI report overview website |
+| `analysis/` | Python scripts for data validation, EDA, and further investigations |
 | `sql/` | SQL queries and analysis scripts |
 | `data/raw/` | Original dataset |
 | `data/processed/` | Processed dataset |
 | `data/README.md` | Dataset information and preparation details |
 | `excel/` | Excel analysis workbook |
-| `powerbi/` | Power BI report |
+| `powerbi/` | Original Power BI report |
 | `reports/figures/` | Python visualizations |
 | `reports/tables/` | Analysis results |
 | `reports/screenshots/` | Power BI dashboard screenshots |
@@ -147,24 +156,24 @@ The screenshots provide static previews of the dashboard. The original `.pbix` f
 
 The original dataset was obtained from Kaggle and prepared for analysis using Python.
 
-The following data preparation and validation steps were performed:
+Data preparation and validation included:
 
-- Removed leading and trailing whitespace from text fields.
-- Standardized `Order_Date` to `YYYY-MM-DD`.
-- Checked for missing values, duplicate order IDs, and date inconsistencies.
-- Retained all 10,000 records and 26 original columns.
-- Preserved the recorded financial values and order statuses.
+- Removing leading and trailing whitespace from text fields.
+- Standardizing `Order_Date` to `YYYY-MM-DD`.
+- Checking for missing values, duplicate order IDs, and date inconsistencies.
+- Retaining all 10,000 records and 26 original columns.
+- Preserving the recorded financial values and order statuses.
 
-The original and processed datasets are shared under **CC BY-SA 4.0**, with the source and license credited above. Changes made during preparation are documented in the project scripts and `data/README.md`. The dataset creator does not endorse or sponsor this project.
+The original and processed datasets are shared under **CC BY-SA 4.0**. Changes made during preparation are documented in the project scripts and `data/README.md`. The dataset creator does not endorse or sponsor this project.
 
 ## Limitations
 
 - The dataset is synthetic and does not represent actual business transactions.
 - Currency is not specified in the source data.
-- Financial KPIs focus on delivered orders, excluding cancelled, returned, and processing orders from the main sales calculations.
+- Main financial KPIs exclude cancelled, returned, and processing orders.
 - Recorded profit does not separately deduct the provided shipping-cost field.
-- Customer segment counts may overlap because a customer can appear in multiple segments.
-- The final reporting month in December 2024 is incomplete.
-- The findings describe patterns within the dataset and do not establish causal relationships.
+- Customer segment counts may overlap because customers can appear in multiple segments.
+- The final reporting month, December 2024, is incomplete.
+- The findings describe patterns in the data and do not establish causal relationships.
 
-The results and recommendations are based on the available data and have not been tested in a live business environment.
+The results and recommendations are based on the available dataset and have not been tested in a live business environment.
