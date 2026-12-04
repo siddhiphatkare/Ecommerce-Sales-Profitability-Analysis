@@ -1,0 +1,30 @@
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Temporary files
+*.log
+*.tmp
+~$*.xlsx
+
+# Power BI backups
+*Backup.pbix
+*.pbix.bak
+
+# System files
+Thumbs.db
+.DS_Store
+
+

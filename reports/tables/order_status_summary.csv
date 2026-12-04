@@ -1,0 +1,5 @@
+Order_Status,Orders,Recorded_Revenue,Recorded_Profit,Share_of_All_Orders_%
+Cancelled,908,499132.22000000003,123283.92,9.08
+Delivered,6273,3308169.75,909034.36,62.73
+Processing,962,537441.33,150815.96,9.62
+Returned,1857,939644.4,254504.07,18.57
