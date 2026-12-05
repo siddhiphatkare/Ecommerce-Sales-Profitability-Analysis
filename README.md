@@ -126,7 +126,9 @@ Regional revenue, order status distribution, shipping performance, and country-l
 
 ### Original Power BI File
 
-[View or download the Power BI report (.pbix)](powerbi/Ecommerce_Sales_Analysis.pbix)
+
+[Download the original Power BI file (.pbix)](https://github.com/siddhiphatkare/Ecommerce-Sales-Profitability-Analysis/raw/refs/heads/main/powerbi/Ecommerce_Sales_Analysis.pbix)
+
 
 The website and screenshots provide static previews of the original report. The `.pbix` file can be opened in Power BI Desktop to use the original slicers, DAX calculations, tooltips, and chart interactions.
 
