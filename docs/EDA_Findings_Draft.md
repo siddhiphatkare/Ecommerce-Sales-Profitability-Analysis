@@ -23,9 +23,6 @@
 - Confirm categorical definitions, currency, regional mapping, and the synthetic/educational nature of the source before external publication.
 - Cross-check any figures selected for the final report against SQL and Excel.
 
-## Recommendations — research questions, NOT approved conclusions
-1. Which product-level costs/discounts explain the lowest-margin category?
-2. Which categories account for returned/cancelled status shares, and is reliable refund information available?
-3. Is revenue concentration creating an operational or commercial exposure worth investigating?
+## Follow-up analysis
 
-Write the **three final evidence-based management recommendations** only after the relevant analyses and limitations have been reviewed.
+The [completed findings report](../reports/Analysis%20and%20Findings.md) follows these early observations into the 50%+ discount band, individual Home & Kitchen products, and year-by-year changes in Electronics revenue share and margin.

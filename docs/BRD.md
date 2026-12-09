@@ -1,112 +1,27 @@
+# Business Requirements for Ecommerce Sales and Profitability
 
-# Business Requirements Document (BRD)
+This case study uses 10,000 synthetic ecommerce orders from 2021 to 2024. The aim is to identify where recorded profit comes from and which products or orders warrant a closer look at pricing and costs.
 
-## Project: E-Commerce Sales & Profitability Analysis
+## Questions the analysis answers
 
-**Document Version:** 1.0 (Initial Draft)  
-**Project Type:** Data Analytics & Business Analysis Case Study  
-**Data Source:** Public E-Commerce Sales Dataset (Kaggle)
+| Business question | Comparison |
+|---|---|
+| Where should pricing and cost reviews start? | Compare loss rates across discount bands. Within the 50%+ band, rank categories and products by the total amount lost on negative-profit orders. |
+| Which Home & Kitchen products warrant a closer look? | Compare each product's net profit, loss-making order count, and total losses. Show the order count alongside the loss rate so readers can judge the sample size. |
+| How dependent are delivered sales on Electronics? | Track Electronics revenue share and weighted profit margin by year. Compare its margin with the combined margin of the other categories. |
+| What can sales and operations compare? | Compare delivered revenue and average order value by customer segment, and delivered revenue and margin by region. Use all orders for status shares and delivered orders for the shipping-method comparison. |
 
-## 1. Business Problem
+## Reporting rules
 
-An e-commerce business needs to understand its sales
-performance and profitability across products, customer
-segments, regions, and order types.
+- Use the 6,273 orders marked Delivered for sales and profitability KPIs. Retain all 10,000 records when reporting status shares.
+- Calculate weighted profit margin as total recorded profit divided by total recorded revenue. Use the order count in the relevant group as the denominator for loss rates.
+- Use the recorded status for return and cancellation shares. Refund amounts, promised delivery dates, and currency are unavailable. The final month of 2024 is incomplete.
+- Use the results to prioritize follow-up checks on pricing, costs, and revenue concentration. Estimating the effect of a policy change would require a separate test.
 
-High revenue does not always translate into high profit.
-Without a consolidated analysis, management may struggle
-to identify low-margin products, potential operational
-issues, and opportunities to improve performance.
+## Deliverables and checks
 
-## 2. Project Objectives
+- [Python scripts](../analysis/) and [SQL Server queries](../sql/) reproduce the analysis from the [cleaned CSV](../data/processed/ecommerce_sales_cleaned.csv).
+- The [KPI dictionary](KPI_DICTIONARY.md) records the formulas and filters. The [Excel workbook](../excel/Ecommerce_Sales_Analysis.xlsx) contains PivotTables and KPI checks.
+- The [Power BI report](../powerbi/Ecommerce_Sales_Analysis.pbix) presents the metrics and comparisons. The [findings report](../reports/Analysis%20and%20Findings.md) documents the product-level evidence and follow-up actions.
 
-1. Evaluate overall sales and profitability performance.
-2. Identify high-performing and low-performing products.
-3. Compare customer segments and purchasing patterns.
-4. Analyze regional and country-level performance.
-5. Examine discounts, shipping, and order status.
-6. Recommend three evidence-based business actions.
-
-## 3. Assumed Stakeholders
-
-- Sales Manager: Revenue trends and sales performance.
-- Finance Manager: Costs, profit, and profit margins.
-- Marketing Manager: Customer segments and discounts.
-- Operations Manager: Shipping and order fulfillment.
-- Business Leadership: KPIs and business decisions.
-
-These stakeholders are hypothetical for the case study.
-
-## 4. Business Questions
-
-1. How does revenue change over time?
-2. Which categories and products generate the most profit?
-3. Which products or categories have low profit margins?
-4. How do discounts relate to profitability?
-5. Which customer segments contribute the most revenue?
-6. Which regions and countries perform best?
-7. How do shipping methods compare?
-8. What proportion of orders are returned or cancelled?
-
-## 5. Proposed KPIs
-
-- Total Revenue
-- Total Profit
-- Profit Margin (%)
-- Total Orders
-- Average Order Value
-- Total Units Sold
-- Return Rate (%)
-- Cancellation Rate (%)
-
-Exact KPI definitions and order-status rules will be
-finalized after data validation.
-
-## 6. Project Scope
-
-### In Scope
-- Data profiling and quality validation
-- Data cleaning using Excel and Python
-- SQL Server database development
-- SQL-based business analysis
-- Python exploratory data analysis
-- Interactive Power BI dashboard
-- Business insights and recommendations
-- GitHub documentation and project testing
-
-### Out of Scope
-- Real-time inventory management
-- Live payment processing
-- Sales forecasting or machine learning
-- Actual implementation of business recommendations
-
-## 7. Expected Deliverables
-
-1. Cleaned and validated dataset
-2. SQL database and analysis queries
-3. Python analysis notebook
-4. Power BI dashboard
-5. KPI dictionary
-6. Business findings report
-7. Three actionable recommendations
-8. GitHub repository and documentation
-
-## 8. Assumptions and Limitations
-
-- This is an educational portfolio case study.
-- The dataset does not represent verified client work.
-- Financial column definitions require validation.
-- Returned and cancelled orders require special handling.
-- Findings must be supported by the actual dataset.
-- Recommendations will not claim measured business impact.
-
-## 9. Success Criteria
-
-The project will be considered successful when:
-
-- Data quality checks are documented.
-- KPI calculations are consistent and reproducible.
-- SQL, Python, and Power BI analyses are validated.
-- The dashboard answers the defined business questions.
-- Three recommendations are supported by evidence.
-- The complete project is documented on GitHub.
+Before using the results, reconcile the 10,000 unique orders, 6,273 delivered orders, and 843 delivered orders with negative profit. Delivered revenue should total 3,308,169.75 and delivered profit should total 909,034.36.
