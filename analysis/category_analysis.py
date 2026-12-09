@@ -3,7 +3,6 @@
 import pandas as pd
 from pathlib import Path
 
-# Find the cleaned CSV
 project = Path(__file__).resolve().parent.parent
 
 file_path = (
@@ -11,7 +10,6 @@ file_path = (
     / "ecommerce_sales_cleaned.csv"
 )
 
-# Stick to delivered orders
 df = pd.read_csv(file_path)
 
 print("\n===== DATASET LOADED =====")
@@ -23,7 +21,6 @@ delivered = df[
 
 print("Delivered Orders:", len(delivered))
 
-# Compare category totals, margins, and sales shares
 category_analysis = (
     delivered.groupby("Category")
     .agg(
@@ -57,7 +54,6 @@ print(
     category_analysis.round(2).to_string(index=False)
 )
 
-# Do the category totals match the baseline?
 assert len(delivered) == 6273
 
 assert abs(

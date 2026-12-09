@@ -1,4 +1,3 @@
--- Check the import against the Python totals
 USE [Ecommerce Sales Analysis];
 GO
 SELECT COUNT(*) AS TotalRows,
@@ -13,7 +12,7 @@ SELECT Order_Status,
        SUM(Revenue) AS RecordedRevenue,
        SUM(Profit) AS RecordedProfit,
        CAST(100.0 * COUNT(*) /
-            NULLIF((SELECT COUNT(*) FROM dbo.EcommerceOrders_Staging),0)
+            SUM(COUNT(*)) OVER ()
             AS DECIMAL(6,2)) AS ShareOfOrdersPct
 FROM dbo.EcommerceOrders_Staging
 GROUP BY Order_Status

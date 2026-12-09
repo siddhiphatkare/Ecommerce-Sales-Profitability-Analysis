@@ -9,7 +9,6 @@ OUTPUT.mkdir(parents=True, exist_ok=True)
 
 df = pd.read_csv(INPUT)
 
-# Count every order when comparing statuses
 status = (
     df.groupby("Order_Status", dropna=False)
     .agg(
@@ -23,7 +22,6 @@ status["Share_of_All_Orders_%"] = status["Orders"] / len(df) * 100
 print("\n===== ORDER STATUS SUMMARY (ALL RECORDS) =====")
 print(status.round(2).to_string(index=False))
 
-# These shares use all orders in each category
 category_status = pd.crosstab(df["Category"], df["Order_Status"])
 for name in ("Delivered", "Returned", "Cancelled", "Processing"):
     if name not in category_status.columns:
@@ -43,7 +41,6 @@ category_status = category_status.sort_values("Returned_Share_%", ascending=Fals
 print("\n===== ORDER STATUS SHARES BY CATEGORY =====")
 print(category_status.round(2).to_string(index=False))
 
-# Compare shipping on delivered orders only
 delivered = df.loc[df["Order_Status"] == "Delivered"].copy()
 shipping = (
     delivered.groupby("Shipping_Method", dropna=False)
@@ -59,7 +56,6 @@ shipping = (
 print("\n===== SHIPPING PERFORMANCE (DELIVERED ONLY) =====")
 print(shipping.round(2).to_string(index=False))
 
-# Check both counts against the baseline
 assert len(df) == 10000
 assert status["Orders"].sum() == len(df)
 assert category_status["Total_Orders"].sum() == len(df)

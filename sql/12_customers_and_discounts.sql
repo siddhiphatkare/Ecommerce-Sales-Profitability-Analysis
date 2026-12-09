@@ -1,9 +1,7 @@
--- Do deeper discounts go with weaker profit?
 USE [Ecommerce Sales Analysis];
 GO
--- Compare discount bands for patterns
 WITH Delivered AS (
-    SELECT *,
+    SELECT Discount, Revenue, Profit,
            CASE
               WHEN Discount = 0 THEN 'No discount'
               WHEN Discount < 0.20 THEN 'Above 0% to below 20%'
@@ -24,7 +22,6 @@ FROM Delivered
 GROUP BY DiscountBand
 ORDER BY MIN(Discount);
 
--- Check for repeat customers
 WITH OrdersPerCustomer AS (
     SELECT Customer_ID, COUNT(*) AS OrdersPlaced
     FROM dbo.EcommerceOrders_Staging

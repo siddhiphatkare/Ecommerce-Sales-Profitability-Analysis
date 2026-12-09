@@ -1,7 +1,6 @@
 -- Rank products and track running delivered sales
 USE [Ecommerce Sales Analysis];
 GO
--- Rank products by profit within each category
 WITH ProductProfit AS (
     SELECT Category, Sub_Category, Product_Name,
            COUNT(*) AS DeliveredOrders,
@@ -31,7 +30,6 @@ FROM Ranked
 WHERE RowNumberWithinCategory <= 3
 ORDER BY Category, RowNumberWithinCategory;
 
--- Build a month date for the running sales total
 WITH Monthly AS (
     SELECT DATEFROMPARTS(YEAR(Order_Date), MONTH(Order_Date), 1) AS MonthStart,
            SUM(Revenue) AS DeliveredRevenue

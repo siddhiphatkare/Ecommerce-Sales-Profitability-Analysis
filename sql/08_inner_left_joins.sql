@@ -1,9 +1,7 @@
 
--- Compare performance by product and customer segment
 -- Run script 07 first
 USE [Ecommerce Sales Analysis];
 GO
--- Match orders to products
 SELECT TOP (10)
        o.Order_ID, p.Category, p.Sub_Category, p.Product_Name,
        o.Revenue, o.Profit
@@ -12,7 +10,6 @@ INNER JOIN dbo.Products AS p ON p.Product_ID = o.Product_ID
 WHERE o.Order_Status = 'Delivered'
 ORDER BY o.Revenue DESC, o.Order_ID;
 
--- Group delivered orders by the segment on each order
 SELECT o.Customer_Segment,
        COUNT(*) AS DeliveredOrders,
        COUNT(DISTINCT o.Customer_ID) AS CustomersWithDeliveredOrders,
@@ -24,7 +21,6 @@ WHERE o.Order_Status = 'Delivered'
 GROUP BY o.Customer_Segment
 ORDER BY DeliveredRevenue DESC;
 
--- Keep customers with zero delivered orders
 SELECT TOP (10)
        c.Customer_ID,
        COUNT(o.Order_ID) AS DeliveredOrders,

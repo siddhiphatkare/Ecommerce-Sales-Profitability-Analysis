@@ -11,6 +11,9 @@ df = pd.read_csv(INPUT)
 delivered = df.loc[df["Order_Status"] == "Delivered"].copy()
 
 
+delivered["Is_Loss"] = delivered["Profit"] < 0
+
+
 def summarize_geography(column):
     summary = (
         delivered.groupby(column, dropna=False)
@@ -18,7 +21,7 @@ def summarize_geography(column):
             Delivered_Orders=("Order_ID", "count"),
             Delivered_Revenue=("Revenue", "sum"),
             Delivered_Profit=("Profit", "sum"),
-            Loss_Making_Orders=("Profit", lambda values: (values < 0).sum()),
+            Loss_Making_Orders=("Is_Loss", "sum"),
         )
         .reset_index()
     )
@@ -31,7 +34,6 @@ def summarize_geography(column):
     summary["Loss_Rate_%"] = (
         summary["Loss_Making_Orders"] / summary["Delivered_Orders"] * 100
     )
-    # Do the regional totals match the delivered orders?
     assert summary["Delivered_Orders"].sum() == len(delivered)
     assert abs(summary["Delivered_Revenue"].sum() - delivered["Revenue"].sum()) < 0.05
     assert abs(summary["Delivered_Profit"].sum() - delivered["Profit"].sum()) < 0.05

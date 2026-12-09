@@ -1,6 +1,5 @@
 
 """Measure Electronics revenue and profit contribution over time."""
-import pandas as pd
 from utils import load_verified_delivered, save_csv
 
 orders = load_verified_delivered()

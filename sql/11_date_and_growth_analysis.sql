@@ -1,4 +1,3 @@
--- Track delivered sales and monthly growth
 USE [Ecommerce Sales Analysis];
 GO
 WITH Monthly AS (
@@ -20,10 +19,8 @@ SELECT MonthStart, DeliveredOrders, DeliveredRevenue, DeliveredProfit,
             NULLIF(PreviousMonthRevenue,0) AS DECIMAL(9,2)) AS MoMGrowthPct
 FROM Comparison
 ORDER BY MonthStart;
--- Growth starts at NULL in the first month
 -- LAG uses the last month with data. Check for gaps
 
--- Yearly delivered sales, profit, and margin
 SELECT YEAR(Order_Date) AS OrderYear,
        COUNT(*) AS DeliveredOrders,
        SUM(Revenue) AS DeliveredRevenue,

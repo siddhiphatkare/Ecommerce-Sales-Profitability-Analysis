@@ -10,7 +10,6 @@ DOCS.mkdir(parents=True, exist_ok=True)
 df = pd.read_csv(INPUT)
 delivered = df.loc[df["Order_Status"] == "Delivered"].copy()
 
-# Check the baseline before writing up findings
 assert len(df) == 10000
 assert len(delivered) == 6273
 assert abs(delivered["Revenue"].sum() - 3308169.75) < 0.05

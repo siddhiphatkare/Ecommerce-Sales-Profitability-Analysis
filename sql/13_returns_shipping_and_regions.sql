@@ -1,8 +1,6 @@
--- Check order status, shipping, and regional sales
 -- Returns use the recorded status. Refund amounts are unavailable
 USE [Ecommerce Sales Analysis];
 GO
--- Compare status shares by category
 SELECT Category,
        COUNT(*) AS RecordedOrders,
        SUM(CASE WHEN Order_Status = 'Delivered' THEN 1 ELSE 0 END) AS DeliveredOrders,
@@ -14,7 +12,6 @@ FROM dbo.EcommerceOrders_Staging
 GROUP BY Category
 ORDER BY ReturnedStatusSharePct DESC;
 
--- Compare shipping days and cost by method for delivered orders
 SELECT Shipping_Method,
        COUNT(*) AS DeliveredOrders,
        CAST(AVG(CAST(Shipping_Days AS DECIMAL(10,2))) AS DECIMAL(10,2)) AS AvgShippingDays,
@@ -26,7 +23,6 @@ GROUP BY Shipping_Method
 ORDER BY AvgShippingDays ASC;
 -- We need a promised date to tell if a shipment was late
 
--- Compare delivered sales and profit by geography
 SELECT Region, Country,
        COUNT(*) AS DeliveredOrders,
        SUM(Revenue) AS DeliveredRevenue,

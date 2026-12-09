@@ -11,6 +11,7 @@ df = pd.read_csv(INPUT)
 delivered = df.loc[df["Order_Status"] == "Delivered"].copy()
 
 # Keep category and subcategory since product names can repeat
+delivered["Is_Loss"] = delivered["Profit"] < 0
 product = (
     delivered.groupby(["Category", "Sub_Category", "Product_Name"], dropna=False)
     .agg(
@@ -18,7 +19,7 @@ product = (
         Units_Sold=("Quantity", "sum"),
         Delivered_Revenue=("Revenue", "sum"),
         Delivered_Profit=("Profit", "sum"),
-        Loss_Making_Orders=("Profit", lambda values: (values < 0).sum()),
+        Loss_Making_Orders=("Is_Loss", "sum"),
     )
     .reset_index()
 )

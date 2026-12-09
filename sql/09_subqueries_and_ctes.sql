@@ -1,7 +1,5 @@
--- Which categories fall below the overall delivered margin?
 USE [Ecommerce Sales Analysis];
 GO
--- Use one overall margin as the benchmark
 SELECT Category,
        COUNT(*) AS DeliveredOrders,
        SUM(Revenue) AS DeliveredRevenue,
@@ -17,19 +15,18 @@ HAVING 100.0 * SUM(Profit)/NULLIF(SUM(Revenue),0) <
         WHERE Order_Status = 'Delivered')
 ORDER BY CategoryMarginPct ASC;
 
--- Count orders per customer, then join the delivered totals
-WITH CustomerOrderCounts AS (
-    SELECT Customer_ID, COUNT(*) AS TotalOrders
+-- Summarize all orders and deliveries in one pass.
+WITH CustomerTotals AS (
+    SELECT Customer_ID,
+           COUNT(*) AS TotalOrders,
+           COUNT(CASE WHEN Order_Status = 'Delivered' THEN 1 END) AS DeliveredOrders,
+           SUM(CASE WHEN Order_Status = 'Delivered' THEN Revenue END) AS DeliveredRevenue,
+           SUM(CASE WHEN Order_Status = 'Delivered' THEN Profit END) AS DeliveredProfit
     FROM dbo.EcommerceOrders_Staging
     GROUP BY Customer_ID
 )
-SELECT TOP (10) c.Customer_ID, c.TotalOrders,
-       COUNT(o.Order_ID) AS DeliveredOrders,
-       COALESCE(SUM(o.Revenue),0) AS DeliveredRevenue,
-       COALESCE(SUM(o.Profit),0) AS DeliveredProfit
-FROM CustomerOrderCounts AS c
-LEFT JOIN dbo.EcommerceOrders_Staging AS o
-    ON o.Customer_ID = c.Customer_ID
-   AND o.Order_Status = 'Delivered'
-GROUP BY c.Customer_ID, c.TotalOrders
-ORDER BY DeliveredRevenue DESC, c.Customer_ID;
+SELECT TOP (10) Customer_ID, TotalOrders, DeliveredOrders,
+       COALESCE(DeliveredRevenue, 0) AS DeliveredRevenue,
+       COALESCE(DeliveredProfit, 0) AS DeliveredProfit
+FROM CustomerTotals
+ORDER BY DeliveredRevenue DESC, Customer_ID;

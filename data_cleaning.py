@@ -3,7 +3,6 @@
 import pandas as pd
 from pathlib import Path
 
-# Find the source and output paths
 project_folder = Path(__file__).resolve().parent
 
 raw_file = (
@@ -15,10 +14,8 @@ raw_file = (
 
 processed_folder = project_folder / "data" / "processed"
 
-# Make the output folder if needed
 processed_folder.mkdir(parents=True, exist_ok=True)
 
-# Check the shape and blanks before cleaning
 df = pd.read_csv(raw_file, low_memory=False)
 
 print("===== BEFORE CLEANING =====")
@@ -26,7 +23,6 @@ print("Rows:", len(df))
 print("Columns:", len(df.columns))
 print("Missing Values:", df.isnull().sum().sum())
 
-# Strip extra spaces from text
 text_columns = df.select_dtypes(
     include=["object", "string"]
 ).columns
@@ -43,19 +39,16 @@ for col in text_columns:
 
     df[col] = cleaned
 
-# Stop if a date fails to parse
 df["Order_Date"] = pd.to_datetime(
     df["Order_Date"],
     format="%Y-%m-%d",
     errors="raise"
 )
 
-# Check row count, unique IDs, and blanks before saving
 assert len(df) == 10000, "Unexpected row count!"
 assert df["Order_ID"].is_unique, "Duplicate Order IDs!"
 assert df.isnull().sum().sum() == 0, "Missing values found!"
 
-# Save in the format the analysis scripts expect
 output_file = (
     processed_folder / "ecommerce_sales_cleaned.csv"
 )

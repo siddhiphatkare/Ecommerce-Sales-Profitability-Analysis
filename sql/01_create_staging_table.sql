@@ -1,5 +1,3 @@
--- Create the 26-column staging table if it's missing
--- Safe to rerun with an existing table
 USE [Ecommerce Sales Analysis];
 GO
 IF OBJECT_ID('dbo.EcommerceOrders_Staging','U') IS NULL

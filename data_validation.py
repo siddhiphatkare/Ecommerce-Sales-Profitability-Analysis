@@ -3,14 +3,12 @@
 import pandas as pd
 from pathlib import Path
 
-# Start with the raw data
 file_path = Path(__file__).resolve().parent / "data" / "raw" / "ecommerce_sales_dataset.csv"
 
 df = pd.read_csv(file_path, low_memory=False)
 
 print("\n===== ORDER ID VALIDATION =====")
 
-# Do we have one row per order?
 total_rows = len(df)
 unique_orders = df["Order_ID"].nunique()
 duplicate_order_ids = df["Order_ID"].duplicated().sum()
@@ -21,18 +19,15 @@ print("Repeated Order IDs:", duplicate_order_ids)
 
 print("\n===== DATE VALIDATION =====")
 
-# Parse dates as-is
 parsed_dates = pd.to_datetime(
     df["Order_Date"],
     errors="coerce"
 )
 
-# How many dates failed to parse?
 invalid_dates = parsed_dates.isna().sum()
 
 print("Invalid Dates:", invalid_dates)
 
-# Do the year and month match the date?
 valid_dates = parsed_dates.notna()
 
 year_mismatch = (
@@ -48,7 +43,6 @@ month_mismatch = (
 print("Year Mismatches:", year_mismatch)
 print("Month Mismatches:", month_mismatch)
 
-# Check the date range
 print("Earliest Order:", parsed_dates.min())
 print("Latest Order:", parsed_dates.max())
 
@@ -59,7 +53,6 @@ print(df["Order_Status"].value_counts().to_string())
 print("\nValidation checks completed!")
 
 
-# Sanity-check the financial fields
 
 print("\n===== FINANCIAL COLUMN RANGES =====")
 
@@ -159,7 +152,6 @@ print(
 print("\n===== FINANCIAL VALIDATION COMPLETE =====")
 
 
-# Compare recorded sales and losses by status
 
 print("\n===== FINANCIAL SUMMARY BY ORDER STATUS =====")
 

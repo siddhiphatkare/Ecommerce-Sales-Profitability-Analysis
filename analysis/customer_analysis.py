@@ -3,7 +3,6 @@
 import pandas as pd
 from pathlib import Path
 
-# Use delivered orders for the financials
 project = Path(__file__).resolve().parent.parent
 
 file_path = (
@@ -22,7 +21,6 @@ print("Total Records:", len(df))
 print("Delivered Orders:", len(delivered))
 
 
-# Does anyone show up in multiple segments?
 segment_counts = (
     df.groupby("Customer_ID")["Customer_Segment"]
     .nunique()
@@ -40,7 +38,7 @@ print(
 
 # If segments vary, use the label on each order
 
-# Group delivered orders by segment
+delivered["Is_Loss"] = delivered["Profit"] < 0
 customer_summary = (
     delivered.groupby("Customer_Segment")
     .agg(
@@ -48,16 +46,12 @@ customer_summary = (
         Unique_Customers=("Customer_ID", "nunique"),
         Total_Revenue=("Revenue", "sum"),
         Total_Profit=("Profit", "sum"),
-        Loss_Making_Orders=(
-            "Profit",
-            lambda x: (x < 0).sum()
-        )
+        Loss_Making_Orders=("Is_Loss", "sum")
     )
     .reset_index()
 )
 
 
-# Compare order value, margin, sales share, and loss rate
 customer_summary["Average_Order_Value"] = (
     customer_summary["Total_Revenue"]
     / customer_summary["Delivered_Orders"]
@@ -89,7 +83,6 @@ print(
 )
 
 
-# Tie segment totals back to the baseline
 assert len(delivered) == 6273
 
 assert (
@@ -115,7 +108,6 @@ assert (
 print("\nAll validation checks passed!")
 
 
-# Save the segment summary
 output_folder = project / "reports" / "tables"
 output_folder.mkdir(parents=True, exist_ok=True)
 

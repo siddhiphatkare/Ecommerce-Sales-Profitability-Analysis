@@ -1,4 +1,3 @@
--- Check the dataset and delivered-order baseline on .\SQLEXPRESS.
 USE [Ecommerce Sales Analysis];
 GO
 SELECT DB_NAME() AS ActiveDatabase,

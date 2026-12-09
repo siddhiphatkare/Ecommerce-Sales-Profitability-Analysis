@@ -12,10 +12,7 @@ orders["DiscountBand"] = pd.cut(
 if orders["DiscountBand"].isna().any():
     raise ValueError("Unexpected negative/invalid Discount value; inspect raw values.")
 
-band = grouped_metrics(orders, ["DiscountBand"])
-band["DiscountBand"] = band["DiscountBand"].astype(str)
-band["BandOrder"] = band["DiscountBand"].map({label: i for i, label in enumerate(labels)})
-band = band.sort_values("BandOrder").drop(columns="BandOrder")
+band = grouped_metrics(orders, ["DiscountBand"]).sort_values("DiscountBand")
 assert band["DeliveredOrders"].sum() == 6273
 assert band["LossMakingOrders"].sum() == 843
 

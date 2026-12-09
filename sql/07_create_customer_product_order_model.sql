@@ -1,4 +1,3 @@
--- Build the customer, product, and order tables
 -- Run after checking the staging import
 -- Safe to rerun. Loads only empty tables
 -- Synthetic product IDs use category, subcategory, and name
@@ -66,7 +65,6 @@ BEGIN
     );
 END;
 GO
--- Can every staging row match a product and customer?
 IF EXISTS (
     SELECT 1
     FROM dbo.EcommerceOrders_Staging AS s
@@ -104,4 +102,3 @@ SELECT 'Staging' AS TableName, COUNT(*) AS Rows FROM dbo.EcommerceOrders_Staging
 UNION ALL SELECT 'Customers', COUNT(*) FROM dbo.Customers
 UNION ALL SELECT 'Products', COUNT(*) FROM dbo.Products
 UNION ALL SELECT 'Orders', COUNT(*) FROM dbo.Orders;
--- Expect 10,000 rows in both staging and Orders

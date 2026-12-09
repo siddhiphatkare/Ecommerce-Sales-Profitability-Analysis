@@ -1,7 +1,5 @@
--- Compare delivered sales and profit by category
 USE [Ecommerce Sales Analysis];
 GO
--- Category totals and margins
 SELECT Category,
        COUNT(*) AS DeliveredOrders,
        SUM(Revenue) AS DeliveredRevenue,
@@ -13,7 +11,6 @@ WHERE Order_Status = 'Delivered'
 GROUP BY Category
 ORDER BY DeliveredRevenue DESC;
 
--- Keep subcategories with at least five delivered losses
 -- LossOnlyProfit adds up the losing orders only
 SELECT Category, Sub_Category,
        COUNT(*) AS LossMakingOrders,

@@ -1,6 +1,4 @@
--- Pull the headline order and financial totals
 -- Leave currency unspecified until verified
--- Use the revenue recorded in the dataset
 USE [Ecommerce Sales Analysis];
 GO
 WITH Metrics AS (
@@ -19,7 +17,7 @@ SELECT AllOrders, RecordedRevenue_AllStatuses, RecordedProfit_AllStatuses,
        DeliveredOrders, DeliveredRevenue, DeliveredProfit,
        CAST(100.0 * DeliveredProfit / NULLIF(DeliveredRevenue,0)
             AS DECIMAL(8,2)) AS DeliveredProfitMarginPct,
-       CAST(DeliveredRevenue / NULLIF(CAST(DeliveredOrders AS DECIMAL(18,2)),0)
+       CAST(DeliveredRevenue / NULLIF(DeliveredOrders, 0)
             AS DECIMAL(18,2)) AS DeliveredAOV,
        ReturnedOrders, CancelledOrders,
        CAST(100.0*ReturnedOrders/NULLIF(AllOrders,0)
@@ -28,6 +26,3 @@ SELECT AllOrders, RecordedRevenue_AllStatuses, RecordedProfit_AllStatuses,
             AS DECIMAL(7,2)) AS CancelledStatusSharePct,
        AllLossMakingOrders
 FROM Metrics;
--- Match these against the Python totals
--- Expect 10,000 total orders, 6,273 delivered, and 3,308,169.75 delivered revenue
--- Expect 909,034.36 delivered profit and 5,284,387.70 recorded revenue

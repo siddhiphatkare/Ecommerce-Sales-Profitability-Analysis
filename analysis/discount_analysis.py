@@ -3,7 +3,6 @@
 import pandas as pd
 from pathlib import Path
 
-# Start with the cleaned CSV
 project = Path(__file__).resolve().parent.parent
 
 file_path = (
@@ -13,7 +12,6 @@ file_path = (
 
 df = pd.read_csv(file_path)
 
-# Stick to delivered orders
 delivered = df[
     df["Order_Status"] == "Delivered"
 ].copy()
@@ -35,24 +33,20 @@ print(
 )
 
 
-# Add up orders and financials by discount
+delivered["Is_Loss"] = delivered["Profit"] < 0
 discount_summary = (
     delivered.groupby("Discount_Percent")
     .agg(
         Total_Orders=("Order_ID", "count"),
         Total_Revenue=("Revenue", "sum"),
         Total_Profit=("Profit", "sum"),
-        Loss_Making_Orders=(
-            "Profit",
-            lambda values: (values < 0).sum()
-        )
+        Loss_Making_Orders=("Is_Loss", "sum")
     )
     .reset_index()
     .sort_values("Discount_Percent")
 )
 
 
-# Compare weighted margin and loss rate
 discount_summary["Profit_Margin_%"] = (
     discount_summary["Total_Profit"]
     / discount_summary["Total_Revenue"] * 100
@@ -70,7 +64,6 @@ print(
 )
 
 
-# Do the discount groups tie back to the baseline?
 assert len(delivered) == 6273
 
 assert (
@@ -96,7 +89,6 @@ assert abs(
 print("\nAll validation checks passed!")
 
 
-# Save the discount summary
 output_folder = project / "reports" / "tables"
 output_folder.mkdir(parents=True, exist_ok=True)
 

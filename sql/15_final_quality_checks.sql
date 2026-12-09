@@ -1,4 +1,3 @@
--- Run the final data checks
 USE [Ecommerce Sales Analysis];
 GO
 SELECT COUNT(*) AS TotalRows,
@@ -17,14 +16,21 @@ SELECT COUNT(*) AS TotalRows,
 FROM dbo.EcommerceOrders_Staging;
 -- Expect 10,000 rows, 10,000 unique IDs, and 0 mismatches
 
--- After script 07, check Orders against staging
 IF OBJECT_ID('dbo.Orders','U') IS NOT NULL
 BEGIN
-    SELECT
-        (SELECT COUNT(*) FROM dbo.EcommerceOrders_Staging) AS StagingRows,
-        (SELECT COUNT(*) FROM dbo.Orders) AS ModelOrders,
-        (SELECT SUM(Revenue) FROM dbo.EcommerceOrders_Staging) AS StagingRevenue,
-        (SELECT SUM(Revenue) FROM dbo.Orders) AS ModelRevenue,
-        (SELECT SUM(Profit) FROM dbo.EcommerceOrders_Staging) AS StagingProfit,
-        (SELECT SUM(Profit) FROM dbo.Orders) AS ModelProfit;
+    WITH StagingTotals AS (
+        SELECT COUNT(*) AS StagingRows,
+               SUM(Revenue) AS StagingRevenue,
+               SUM(Profit) AS StagingProfit
+        FROM dbo.EcommerceOrders_Staging
+    ), ModelTotals AS (
+        SELECT COUNT(*) AS ModelOrders,
+               SUM(Revenue) AS ModelRevenue,
+               SUM(Profit) AS ModelProfit
+        FROM dbo.Orders
+    )
+    SELECT StagingRows, ModelOrders, StagingRevenue, ModelRevenue,
+           StagingProfit, ModelProfit
+    FROM StagingTotals
+    CROSS JOIN ModelTotals;
 END;

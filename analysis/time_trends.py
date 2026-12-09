@@ -3,7 +3,6 @@
 import pandas as pd
 from pathlib import Path
 
-# Load the cleaned CSV and check the dates
 project = Path(__file__).resolve().parent.parent
 
 file_path = (
@@ -19,7 +18,6 @@ df["Order_Date"] = pd.to_datetime(
     errors="raise"
 )
 
-# Use delivered orders for sales trends
 delivered = df[
     df["Order_Status"] == "Delivered"
 ].copy()
@@ -29,7 +27,6 @@ print("Total Records:", len(df))
 print("Delivered Orders:", len(delivered))
 
 
-# Compare annual totals, growth, and margin
 delivered["Order_Year"] = (
     delivered["Order_Date"].dt.year
 )
@@ -59,7 +56,6 @@ print("\n===== YEARLY SALES PERFORMANCE =====")
 print(yearly.round(2).to_string(index=False))
 
 
-# Roll up delivered orders by month
 delivered["Order_Month"] = (
     delivered["Order_Date"]
     .dt.to_period("M")
@@ -90,7 +86,6 @@ print(
 )
 
 
-# Do both sets of totals match the baseline?
 assert len(delivered) == 6273
 
 assert abs(
@@ -110,7 +105,6 @@ assert (
 print("\nAll validation checks passed!")
 
 
-# Save the yearly and monthly summaries
 output_folder = project / "reports" / "tables"
 output_folder.mkdir(parents=True, exist_ok=True)
 
